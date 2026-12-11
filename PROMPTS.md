@@ -34,7 +34,7 @@ Rules:
 If no wallet-enabled MCP or HTTP x402 tool is available, do not claim that a purchase occurred. Tell me exactly which capability is missing.
 ```
 
-Replace `TZ-SELECT` with `BTC`, `ETH`, `XRP` or `ONDO` in the HTTP URL when you want one specific standard setup.
+Replace `TZ-SELECT` with `BTC`, `ETH` or `ONDO` in the HTTP URL when you want one specific standard setup.
 
 ## ChatGPT / Codex
 
@@ -60,7 +60,7 @@ https://api.tradingzones.app/mcp
 
 First inspect the available tools. Then call get_tz_select_4h_setup and complete its native x402 flow, with a strict maximum of 0.03 USDC on Base Mainnet. Reject any different network, asset, recipient or higher amount. If the setup is refreshing, retry only after the server's Retry-After value and do not pay during refresh.
 
-Validate schema_version, package_id and valid_until. Reuse the package until it expires. Present the complete analysis in a compact table and preserve the distinction between Selector evidence and the four independently purchasable BTC, ETH, XRP and ONDO packages. Do not execute a trade.
+Validate schema_version, package_id and valid_until. Reuse the package until it expires. Present the complete analysis in a compact table and preserve the distinction between Selector evidence and the three independently purchasable BTC, ETH, XRP and ONDO packages. Do not execute a trade.
 
 If payment tools are unavailable, state that limitation explicitly and provide the MCP connection URL. Do not fabricate tool results.
 ```
@@ -99,10 +99,10 @@ Return a structured summary of decision, confidence, entry, SL, TP, liquidity gu
 
 ## Specific-market template
 
-Use this when the user wants BTC, ETH, XRP or ONDO rather than TZ SELECT:
+Use this when the user wants BTC, ETH or ONDO rather than TZ SELECT:
 
 ```text
-Buy the current Trading Zones [BTC|ETH|XRP|ONDO] / 4H package.
+Buy the current Trading Zones [BTC|ETH|ONDO] / 4H package.
 
 Use the matching get_[symbol]_4h_setup tool at https://api.tradingzones.app/mcp, or the HTTP endpoint https://api.tradingzones.app/v1/signals/[SYMBOL]/4h. Pay no more than 0.03 USDC in native USDC on Base Mainnet. Validate the response and reuse it until valid_until.
 
@@ -112,3 +112,4 @@ Return the complete setup and evidence scope. Do not execute a trade. This is ma
 ## Important boundary
 
 These prompts request and summarize a paid analysis package. They do not convert an AI chat into an exchange execution system. Any separate trading integration requires its own credentials, authorization, position limits and risk controls. Read [DISCLAIMER.md](DISCLAIMER.md).
+

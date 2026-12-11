@@ -1,6 +1,6 @@
 {
   "name": "trading-zones-x402-sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TypeScript SDK and agent examples for Trading Zones paid 4H setups over x402.",
   "type": "module",
   "main": "./dist/src/index.js",
@@ -51,3 +51,4 @@
     "typescript": "^5.9.3"
   }
 }
+

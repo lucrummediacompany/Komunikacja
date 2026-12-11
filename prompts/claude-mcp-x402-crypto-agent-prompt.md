@@ -28,6 +28,7 @@ Do not execute a trade. This is market-analysis data, not investment advice.
 If the MCP connection or payment capability is unavailable, state the limitation and stop. Do not fabricate a purchase, transaction or setup.
 ```
 
-For a standard market package, use `get_btc_4h_setup`, `get_eth_4h_setup`, `get_xrp_4h_setup` or `get_ondo_4h_setup`.
+For a standard market package, use `get_btc_4h_setup`, `get_eth_4h_setup` or `get_ondo_4h_setup`.
 
 [All AI agent prompts](README.md) · [Buyer SDK](../README.md) · [Disclaimer](../DISCLAIMER.md)
+

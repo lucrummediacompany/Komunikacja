@@ -1,6 +1,6 @@
 # Google Gemini x402 crypto analysis agent prompt
 
-This Gemini prompt is designed for a tool-enabled agent runtime with MCP or HTTP x402 support. It purchases a structured Trading Zones 4H analysis for BTC, ETH, XRP, ONDO or TZ SELECT.
+This Gemini prompt is designed for a tool-enabled agent runtime with MCP or HTTP x402 support. It purchases a structured Trading Zones 4H analysis for BTC, ETH, ONDO or TZ SELECT.
 
 ## Requirements
 
@@ -25,6 +25,7 @@ Do not open an exchange position. Clearly label the output as market-analysis da
 If this session has no wallet, MCP or x402 tool, do not pretend to pay. Explain the missing capability and stop without inventing a result.
 ```
 
-For a specific asset, replace `TZ-SELECT` in the HTTP URL with `BTC`, `ETH`, `XRP` or `ONDO`.
+For a specific asset, replace `TZ-SELECT` in the HTTP URL with `BTC`, `ETH` or `ONDO`.
 
 [All AI agent prompts](README.md) · [Buyer SDK](../README.md) · [Disclaimer](../DISCLAIMER.md)
+

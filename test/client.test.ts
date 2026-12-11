@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { TradingZonesClient, TradingZonesError } from "../src/client.js";
+import { TradingZonesClient, TradingZonesError, assertProduct } from "../src/client.js";
+import type { Product } from "../src/types.js";
 
 const fixture = {
   schema_version: "1.2",
@@ -14,6 +15,24 @@ const fixture = {
   indicators: {},
   entry: {},
 };
+
+test("retired XRP is rejected before the payment-enabled fetch runs", async () => {
+  let requests = 0;
+  const client = new TradingZonesClient({ fetch: async () => {
+    requests++;
+    throw new Error("must not authorize or send a payment");
+  }});
+  await assert.rejects(client.getSetup("XRP" as Product), /retired/);
+  assert.equal(requests, 0);
+  assert.throws(() => assertProduct("xrp"), /retired/);
+});
+
+test("only active markets and TZ SELECT are offered", () => {
+  const client = new TradingZonesClient();
+  for (const product of ["BTC", "ETH", "ONDO", "TZ-SELECT"] as const) {
+    assert.equal(client.endpoint(product), `https://api.tradingzones.app/v1/signals/${product}/4h`);
+  }
+});
 
 test("builds the canonical product URL and returns JSON", async () => {
   let requested = "";
@@ -78,4 +97,5 @@ test("explains that a plain fetch cannot satisfy HTTP 402", async () => {
       && error.message.includes("x402-enabled"),
   );
 });
+
 

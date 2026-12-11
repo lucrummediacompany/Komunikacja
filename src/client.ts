@@ -51,6 +51,9 @@ export class TradingZonesClient {
 }
 
 export function assertProduct(value: string): asserts value is Product {
+  if (value.toUpperCase() === "XRP") {
+    throw new TypeError(`XRP analysis has been retired. Choose ${PRODUCTS.join(", ")}.`);
+  }
   if (!(PRODUCTS as readonly string[]).includes(value)) {
     throw new TypeError(`Unknown product: ${value}. Choose ${PRODUCTS.join(", ")}.`);
   }
@@ -102,4 +105,5 @@ async function parseBody(response: Response): Promise<unknown> {
     return text;
   }
 }
+
 

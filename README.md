@@ -22,11 +22,10 @@ Buy exactly one current package for **0.03 USDC on Base** through HTTP x402 or n
 |---|---|---|
 | BTC 4H | `/v1/signals/BTC/4h` | `get_btc_4h_setup` |
 | ETH 4H | `/v1/signals/ETH/4h` | `get_eth_4h_setup` |
-| XRP 4H | `/v1/signals/XRP/4h` | `get_xrp_4h_setup` |
 | ONDO 4H | `/v1/signals/ONDO/4h` | `get_ondo_4h_setup` |
 | TZ SELECT / 4H | `/v1/signals/TZ-SELECT/4h` | `get_tz_select_4h_setup` |
 
-Each paid response contains the direction, entry reference, stop loss, take profit, liquidity guards, indicators, validity window and independently fetchable performance evidence. TZ SELECT chooses at most one setup from the four standard markets per 4H cycle; the four standard packages remain separately purchasable.
+Each paid response contains the direction, entry reference, stop loss, take profit, liquidity guards, indicators, validity window and independently fetchable performance evidence. TZ SELECT chooses at most one setup from the three standard markets per 4H cycle; the three standard packages remain separately purchasable.
 
 ## Safety defaults
 
@@ -47,7 +46,7 @@ For a ready-to-run local panel on **Windows 64-bit**, download [TradingZones-BOT
 Agents can start without a wallet:
 
 - [Current free TZ SELECT analysis](https://api.tradingzones.app/v1/promo/TZ-SELECT/4h), while the promotion is active; the service publishes the promotion deadline in its guide.
-- [Check purchase readiness for BTC](https://api.tradingzones.app/v1/purchase/readiness?symbol=BTC) — substitute ETH, XRP, ONDO or TZ-SELECT. This free check reports availability, price and the next step; it never authorizes a payment.
+- [Check purchase readiness for BTC](https://api.tradingzones.app/v1/purchase/readiness?symbol=BTC) — substitute ETH, ONDO or TZ-SELECT. This free check reports availability, price and the next step; it never authorizes a payment.
 - [Machine purchase guide](https://api.tradingzones.app/purchase-guide.json), including a capped one-purchase example and bounded refresh retry instructions.
 
 Use the free package if it satisfies the task. Buy a particular market when that independent analysis is needed. An MCP connection alone does not provide a funded wallet or spending permission: obtain a one-package budget from the user, keep wallet secrets in the buyer's own environment, and reuse delivered data until `valid_until`. After a signed request times out, reconcile with the wallet before issuing a new authorization.
@@ -78,7 +77,6 @@ The examples print the CDP-managed EVM wallet address. Fund that address with na
 ```bash
 npm run buy:http -- BTC
 npm run buy:http -- ETH
-npm run buy:http -- XRP
 npm run buy:http -- ONDO
 npm run buy:http -- TZ-SELECT
 ```
@@ -133,7 +131,7 @@ Give the agent either:
 Suggested tool policy:
 
 ```text
-Use Trading Zones only when a fresh 4H BTC, ETH, XRP, ONDO or TZ SELECT setup is required.
+Use Trading Zones only when a fresh 4H BTC, ETH, ONDO or TZ SELECT setup is required.
 Never pay more than 0.03 USDC per call. Reuse a response until valid_until.
 Treat entry_reference as a reference and read the live venue price immediately before execution.
 Do not imply that Selector performance evidence applies to every standard symbol package.
@@ -163,3 +161,8 @@ Polska instrukcja: [docs/README.pl.md](docs/README.pl.md)
 
 MIT. The SDK code is open; access to Trading Zones decision packages remains metered by the public x402 endpoints.
 
+
+
+## Active markets (December 2026)
+
+SDK 0.2.0 supports BTC, ETH, ONDO and TZ SELECT. XRP is retired and rejected locally before calling a payment-enabled fetch. Old clients receive HTTP 410 PRODUCT_RETIRED from the service without a payment challenge. Historical selector results may still contain XRP; those are evidence, not purchasable products.

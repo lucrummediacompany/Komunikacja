@@ -29,6 +29,7 @@ Do not place an exchange order. This is market-analysis data, not investment adv
 If wallet, MCP or x402 payment capability is absent, say so and stop without inventing a transaction or setup.
 ```
 
-To retrieve a specific package, use the matching `get_btc_4h_setup`, `get_eth_4h_setup`, `get_xrp_4h_setup` or `get_ondo_4h_setup` MCP tool.
+To retrieve a specific package, use the matching `get_btc_4h_setup`, `get_eth_4h_setup` or `get_ondo_4h_setup` MCP tool.
 
 [All AI agent prompts](README.md) · [Buyer SDK](../README.md) · [Disclaimer](../DISCLAIMER.md)
+

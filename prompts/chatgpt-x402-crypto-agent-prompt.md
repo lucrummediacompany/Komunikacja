@@ -1,6 +1,6 @@
 # ChatGPT x402 crypto trading analysis agent prompt
 
-This copy-paste prompt helps a tool-enabled ChatGPT or Codex agent purchase a Trading Zones BTC, ETH, XRP, ONDO or TZ SELECT 4H analysis package through native MCP x402 payments on Base.
+This copy-paste prompt helps a tool-enabled ChatGPT or Codex agent purchase a Trading Zones BTC, ETH, ONDO or TZ SELECT 4H analysis package through native MCP x402 payments on Base.
 
 ## Requirements
 
@@ -27,6 +27,7 @@ Do not place an exchange order. Label the result as market-analysis data, not in
 If MCP or a wallet is not connected, stop and tell me what capability must be connected. Never simulate a successful payment, invent a transaction or fabricate a Trading Zones setup.
 ```
 
-For a specific market, replace the paid tool with `get_btc_4h_setup`, `get_eth_4h_setup`, `get_xrp_4h_setup` or `get_ondo_4h_setup`.
+For a specific market, replace the paid tool with `get_btc_4h_setup`, `get_eth_4h_setup` or `get_ondo_4h_setup`.
 
 [All AI agent prompts](README.md) · [Buyer SDK](../README.md) · [Disclaimer](../DISCLAIMER.md)
+

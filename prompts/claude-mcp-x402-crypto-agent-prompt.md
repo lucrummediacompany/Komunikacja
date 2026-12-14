@@ -7,7 +7,7 @@ This Claude MCP prompt requests a paid Trading Zones 4H crypto market-analysis p
 - MCP server URL: `https://api.tradingzones.app/mcp`
 - Wallet-enabled MCP client or compatible x402 payment capability
 - Native Circle USDC on Base Mainnet
-- Maximum payment: `0.03 USDC`
+- Maximum payment: `0.10 USDC`
 
 ## Prompt for Claude
 
@@ -17,7 +17,7 @@ https://api.tradingzones.app/mcp
 
 Inspect the available tools first. Call discover_4h_setups, then call get_tz_select_4h_setup to purchase one current TZ SELECT / 4H package.
 
-Complete the native x402 flow with a strict maximum of 0.03 USDC in native Circle USDC on Base Mainnet (eip155:8453). Reject a different network, asset, recipient or higher amount. If the setup is refreshing or HTTP 503 is returned, retry only after the server's Retry-After value and do not authorize payment during refresh.
+Complete the native x402 flow with a strict maximum of 0.10 USDC in native Circle USDC on Base Mainnet (eip155:8453). Reject a different network, asset, recipient or higher amount. If the setup is refreshing or HTTP 503 is returned, retry only after the server's Retry-After value and do not authorize payment during refresh.
 
 Validate schema_version, package_id and valid_until. Reuse the package until it expires and never pay twice for a still-valid package.
 

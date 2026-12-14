@@ -7,7 +7,7 @@ This DeepSeek x402 prompt retrieves one paid Trading Zones 4H crypto market-anal
 - Trading Zones MCP: `https://api.tradingzones.app/mcp`
 - Paid HTTP endpoint: `https://api.tradingzones.app/v1/signals/TZ-SELECT/4h`
 - Wallet/payment capability with native Circle USDC on Base
-- Maximum payment: `0.03 USDC`
+- Maximum payment: `0.10 USDC`
 
 ## Prompt for DeepSeek
 
@@ -16,7 +16,7 @@ Retrieve the current Trading Zones TZ SELECT / 4H market-analysis package using 
 
 MCP URL: https://api.tradingzones.app/mcp
 HTTP URL: https://api.tradingzones.app/v1/signals/TZ-SELECT/4h
-Maximum payment: 0.03 USDC
+Maximum payment: 0.10 USDC
 Required network: Base Mainnet, eip155:8453
 Required asset: native Circle USDC
 

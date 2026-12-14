@@ -2,7 +2,7 @@
 
 Open TypeScript SDK and ready-to-run buyer bots for paid Trading Zones 4H decision packages.
 
-Buy exactly one current package for **0.03 USDC on Base** through HTTP x402 or native x402 over MCP. No Trading Zones account or buyer API key is required.
+Buy exactly one current package for **0.10 USDC on Base** through HTTP x402 or native x402 over MCP. No Trading Zones account or buyer API key is required.
 
 ## Ready-made prompts for AI agents
 
@@ -27,9 +27,13 @@ Buy exactly one current package for **0.03 USDC on Base** through HTTP x402 or n
 
 Each paid response contains the direction, entry reference, stop loss, take profit, liquidity guards, indicators, validity window and independently fetchable performance evidence. TZ SELECT chooses at most one setup from the three standard markets per 4H cycle; the three standard packages remain separately purchasable.
 
+## Price change in 0.3.0
+
+One analysis costs 0.10 USDC. The default 24-hour budget remains 0.30 USDC. Before restarting an automated buyer, approve the new price by setting `TZ_MAX_PAYMENT_ATOMIC=100000` in its local environment. Existing configurations without approval stop before payment. The TypeScript client also accepts `maxPaymentAtomic` as an explicit limit.
+
 ## Safety defaults
 
-- maximum per payment: 30,000 atomic USDC = 0.03 USDC;
+- maximum per payment: 100,000 atomic USDC = 0.10 USDC;
 - network allowlist: Base Mainnet only (`eip155:8453`);
 - asset: native Circle USDC on Base;
 - payee allowlist: the published Trading Zones receiving address only;
@@ -39,17 +43,16 @@ Each paid response contains the direction, entry reference, stop loss, take prof
 
 Coinbase CDP currently ships `CdpX402Client` without default spend controls. This repository enables explicit limits for autonomous use.
 
-## Windows application and free first step
+## Windows application and purchase readiness
 
 For a ready-to-run local panel on **Windows 64-bit**, download [TradingZones-BOT-v4.2.exe](https://github.com/lucrummediacompany/Komunikacja/blob/main/TradingZones-BOT-v4.2.exe) and choose **Download raw file**. The EXE includes its runtime; Python and Node.js are not needed for this option. Paid reports require Chrome, a supported wallet and native USDC on Base. The optional OKX module is configured separately and requires explicit order confirmation. The desktop source ZIP carries its own license; the MIT SDK license below applies to this TypeScript SDK.
 
 Agents can start without a wallet:
 
-- [Current free TZ SELECT analysis](https://api.tradingzones.app/v1/promo/TZ-SELECT/4h), while the promotion is active; the service publishes the promotion deadline in its guide.
 - [Check purchase readiness for BTC](https://api.tradingzones.app/v1/purchase/readiness?symbol=BTC) — substitute ETH, ONDO or TZ-SELECT. This free check reports availability, price and the next step; it never authorizes a payment.
 - [Machine purchase guide](https://api.tradingzones.app/purchase-guide.json), including a capped one-purchase example and bounded refresh retry instructions.
 
-Use the free package if it satisfies the task. Buy a particular market when that independent analysis is needed. An MCP connection alone does not provide a funded wallet or spending permission: obtain a one-package budget from the user, keep wallet secrets in the buyer's own environment, and reuse delivered data until `valid_until`. After a signed request times out, reconcile with the wallet before issuing a new authorization.
+All current analyses require payment, including TZ SELECT. A completed NO_TRADE result is a paid analysis. An MCP connection alone does not provide a funded wallet or spending permission: obtain a one-package budget from the user, keep wallet secrets in the buyer's own environment, and reuse delivered data until `valid_until`. After a signed request times out, reconcile with the wallet before issuing a new authorization.
 
 ## Quick start
 
@@ -68,6 +71,7 @@ Set these values in `.env`:
 CDP_API_KEY_ID=...
 CDP_API_KEY_SECRET=...
 CDP_WALLET_SECRET=...
+TZ_MAX_PAYMENT_ATOMIC=100000
 ```
 
 The examples print the CDP-managed EVM wallet address. Fund that address with native USDC on Base before the first paid call.
@@ -110,7 +114,7 @@ Example cron entry (five minutes after each UTC 4H boundary):
 ```ts
 import { createCdpPaidFetch, TradingZonesClient } from "trading-zones-x402-sdk";
 
-const { paidFetch } = createCdpPaidFetch({ dailyCapAtomic: 300_000n });
+const { paidFetch } = createCdpPaidFetch({ maxPaymentAtomic: 100_000n, dailyCapAtomic: 300_000n });
 const tradingZones = new TradingZonesClient({ fetch: paidFetch });
 const setup = await tradingZones.getSetup("BTC");
 
@@ -132,7 +136,7 @@ Suggested tool policy:
 
 ```text
 Use Trading Zones only when a fresh 4H BTC, ETH, ONDO or TZ SELECT setup is required.
-Never pay more than 0.03 USDC per call. Reuse a response until valid_until.
+Never pay more than 0.10 USDC per call. Reuse a response until valid_until.
 Treat entry_reference as a reference and read the live venue price immediately before execution.
 Do not imply that Selector performance evidence applies to every standard symbol package.
 ```
@@ -165,4 +169,4 @@ MIT. The SDK code is open; access to Trading Zones decision packages remains met
 
 ## Active markets (December 2026)
 
-SDK 0.2.0 supports BTC, ETH, ONDO and TZ SELECT. XRP is retired and rejected locally before calling a payment-enabled fetch. Old clients receive HTTP 410 PRODUCT_RETIRED from the service without a payment challenge. Historical selector results may still contain XRP; those are evidence, not purchasable products.
+SDK 0.3.0 supports BTC, ETH, ONDO and TZ SELECT. XRP is retired and rejected locally before calling a payment-enabled fetch. Old clients receive HTTP 410 PRODUCT_RETIRED from the service without a payment challenge. Historical selector results may still contain XRP; those are evidence, not purchasable products.

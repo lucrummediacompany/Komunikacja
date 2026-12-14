@@ -4,20 +4,20 @@ import {
   BASE_MAINNET,
   BASE_USDC,
   DEFAULT_DAILY_CAP_ATOMIC,
+  checkPurchaseLimits,
   PRICE_ATOMIC,
   TRADING_ZONES_PAYEE,
 } from "./constants.js";
 
 export interface CdpPaidFetchOptions {
   dailyCapAtomic?: bigint;
+  maxPaymentAtomic?: bigint;
   onApproachingLimit?: (spentAtomic: bigint, limitAtomic: bigint) => void;
 }
 
 export function createCdpPaidFetch(options: CdpPaidFetchOptions = {}) {
   const dailyCapAtomic = options.dailyCapAtomic ?? DEFAULT_DAILY_CAP_ATOMIC;
-  if (dailyCapAtomic < PRICE_ATOMIC) {
-    throw new RangeError(`dailyCapAtomic must be at least ${PRICE_ATOMIC}.`);
-  }
+  checkPurchaseLimits(dailyCapAtomic, options.maxPaymentAtomic);
 
   const paymentClient = new CdpX402Client({
     environment: "production",

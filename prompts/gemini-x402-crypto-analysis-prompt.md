@@ -7,14 +7,14 @@ This Gemini prompt is designed for a tool-enabled agent runtime with MCP or HTTP
 - MCP: `https://api.tradingzones.app/mcp`
 - HTTP fallback: `https://api.tradingzones.app/v1/signals/TZ-SELECT/4h`
 - Connected x402 wallet/payment tool
-- Maximum payment: `0.03 USDC` on Base Mainnet
+- Maximum payment: `0.10 USDC` on Base Mainnet
 
 ## Prompt for Gemini
 
 ```text
 Act as a tool-using crypto market-analysis agent. Use Trading Zones through MCP at https://api.tradingzones.app/mcp. If MCP is unavailable but an HTTP x402 payment tool is connected, use https://api.tradingzones.app/v1/signals/TZ-SELECT/4h.
 
-Discover the available tools before purchasing. The maximum authorized payment is 0.03 USDC. The required network is Base Mainnet (eip155:8453) and the required asset is native Circle USDC. Verify the returned x402 challenge, including the amount, network, asset and recipient. Retry the identical request after authorization.
+Discover the available tools before purchasing. The maximum authorized payment is 0.10 USDC. The required network is Base Mainnet (eip155:8453) and the required asset is native Circle USDC. Verify the returned x402 challenge, including the amount, network, asset and recipient. Retry the identical request after authorization.
 
 If the service returns 503 or REFRESHING, wait for Retry-After and do not authorize payment. Accept only HTTP 200 or a successful paid MCP result containing schema_version, package_id and valid_until.
 

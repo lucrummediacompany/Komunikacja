@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { TradingZonesClient, TradingZonesError, assertProduct } from "../src/client.js";
+import { checkPurchaseLimits, DEFAULT_DAILY_CAP_ATOMIC, PRICE_ATOMIC } from "../src/constants.js";
 import type { Product } from "../src/types.js";
 
 const fixture = {
@@ -99,3 +100,21 @@ test("explains that a plain fetch cannot satisfy HTTP 402", async () => {
 });
 
 
+
+test("the new analysis price requires buyer authorization within the daily cap", () => {
+  assert.equal(PRICE_ATOMIC, 100_000n);
+  assert.equal(DEFAULT_DAILY_CAP_ATOMIC, 300_000n);
+  assert.throws(() => checkPurchaseLimits(300_000n, 30_000n), /TZ_MAX_PAYMENT_ATOMIC/);
+  assert.throws(() => checkPurchaseLimits(99_999n, 100_000n), /dailyCapAtomic/);
+  assert.doesNotThrow(() => checkPurchaseLimits(100_000n, 100_000n));
+  const previous = process.env.TZ_MAX_PAYMENT_ATOMIC;
+  try {
+    delete process.env.TZ_MAX_PAYMENT_ATOMIC;
+    assert.throws(() => checkPurchaseLimits(300_000n), /TZ_MAX_PAYMENT_ATOMIC/);
+    process.env.TZ_MAX_PAYMENT_ATOMIC = "100000";
+    assert.doesNotThrow(() => checkPurchaseLimits(300_000n));
+  } finally {
+    if (previous === undefined) delete process.env.TZ_MAX_PAYMENT_ATOMIC;
+    else process.env.TZ_MAX_PAYMENT_ATOMIC = previous;
+  }
+});

@@ -8,6 +8,7 @@ import {
   BASE_MAINNET,
   BASE_USDC,
   DEFAULT_DAILY_CAP_ATOMIC,
+  checkPurchaseLimits,
   MCP_TOOLS,
   PRICE_ATOMIC,
   TRADING_ZONES_MCP,
@@ -18,6 +19,7 @@ const product = (process.argv[2] ?? process.env.TZ_PRODUCT ?? "TZ-SELECT").toUpp
 assertProduct(product);
 const dailyCapAtomic = BigInt(process.env.TZ_DAILY_CAP_ATOMIC ?? DEFAULT_DAILY_CAP_ATOMIC);
 
+checkPurchaseLimits(dailyCapAtomic);
 const payment = new CdpX402Client({
   environment: "production",
   builderCode: "trading_zones_sdk",
@@ -35,7 +37,7 @@ const { evmAddress } = await payment.getAddresses();
 console.error(`Payer wallet: ${evmAddress}`);
 
 const mcp = wrapMCPClientWithPayment(
-  new Client({ name: "trading-zones-buyer", version: "0.1.0" }, { capabilities: {} }),
+  new Client({ name: "trading-zones-buyer", version: "0.3.0" }, { capabilities: {} }),
   payment as unknown as Parameters<typeof wrapMCPClientWithPayment>[1],
   {
     autoPayment: true,

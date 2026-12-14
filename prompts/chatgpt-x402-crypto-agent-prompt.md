@@ -7,14 +7,14 @@ This copy-paste prompt helps a tool-enabled ChatGPT or Codex agent purchase a Tr
 - Trading Zones MCP server: `https://api.tradingzones.app/mcp`
 - A connected wallet or x402-capable payment tool
 - Native Circle USDC on Base Mainnet
-- Maximum payment: `0.03 USDC` per request
+- Maximum payment: `0.10 USDC` per request
 
 ## Prompt for ChatGPT / Codex
 
 ```text
 Use the connected Trading Zones MCP server at https://api.tradingzones.app/mcp.
 
-Call discover_4h_setups first. Then purchase TZ SELECT / 4H with get_tz_select_4h_setup. Authorize at most 0.03 USDC in native Circle USDC on Base Mainnet (eip155:8453). Verify the amount, network, asset and recipient from the x402 challenge before authorization.
+Call discover_4h_setups first. Then purchase TZ SELECT / 4H with get_tz_select_4h_setup. Authorize at most 0.10 USDC in native Circle USDC on Base Mainnet (eip155:8453). Verify the amount, network, asset and recipient from the x402 challenge before authorization.
 
 If PaymentRequired is returned, use the connected wallet/payment capability and retry the same MCP tool call with the required x402 payment metadata. If the service reports 503 or REFRESHING, follow Retry-After and do not authorize payment.
 

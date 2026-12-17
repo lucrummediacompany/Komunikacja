@@ -45,7 +45,16 @@ Coinbase CDP currently ships `CdpX402Client` without default spend controls. Thi
 
 ## Windows application and purchase readiness
 
-The Windows v4.2 client uses a retired price and rejects current offers. Use the HTTP or MCP examples below for BTC, ETH, ONDO and TZ SELECT. Each 4H analysis costs **0.10 USDC on Base**, including a completed NO_TRADE result.
+[TradingZones-BOT-v4.3.exe](./TradingZones-BOT-v4.3.exe) runs locally on **Windows 64-bit** with its own runtime. On GitHub, choose **Download raw file**. Each 4H analysis for BTC, ETH, ONDO or TZ SELECT costs **0.10 USDC on Base**, including a completed NO_TRADE result.
+
+Purchases require Chrome, a supported wallet and native USDC on Base. The optional OKX module requires separate configuration and explicit order confirmation.
+
+- [TradingZones-BOT_v4.3_GitHub.zip](./TradingZones-BOT_v4.3_GitHub.zip) contains the desktop source code, build instructions and the desktop application's license.
+- [TradingZones-x402-SDK-BOT-v4.3.zip](./TradingZones-x402-SDK-BOT-v4.3.zip) includes the TypeScript SDK, the Windows executable and the desktop source archive.
+
+The MIT license below applies to the TypeScript SDK.
+
+Windows EXE SHA-256 `bba065657efab00414c4825c4279739c492d656022820b209bf51952bfa02402`
 
 Agents can start without a wallet:
 

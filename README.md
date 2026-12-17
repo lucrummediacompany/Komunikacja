@@ -45,16 +45,18 @@ Coinbase CDP currently ships `CdpX402Client` without default spend controls. Thi
 
 ## Windows application and purchase readiness
 
-[TradingZones-BOT-v4.3.exe](./TradingZones-BOT-v4.3.exe) runs locally on **Windows 64-bit** with its own runtime. On GitHub, choose **Download raw file**. Each 4H analysis for BTC, ETH, ONDO or TZ SELECT costs **0.10 USDC on Base**, including a completed NO_TRADE result.
+[TradingZones-BOT-v4.3.1.exe](./TradingZones-BOT-v4.3.1.exe) runs locally on **Windows 64-bit** with its own runtime. On GitHub, choose **Download raw file**. Each 4H analysis for BTC, ETH, ONDO or TZ SELECT costs **0.10 USDC on Base**, including a completed NO_TRADE result.
+
+After an update, open the full address printed in the console, including `/index.html?v=4.3.1`. If an old tab still shows a different version, open that address in a new tab and press **Ctrl+F5**.
 
 Purchases require Chrome, a supported wallet and native USDC on Base. The optional OKX module requires separate configuration and explicit order confirmation.
 
-- [TradingZones-BOT_v4.3_GitHub.zip](./TradingZones-BOT_v4.3_GitHub.zip) contains the desktop source code, build instructions and the desktop application's license.
-- [TradingZones-x402-SDK-BOT-v4.3.zip](./TradingZones-x402-SDK-BOT-v4.3.zip) includes the TypeScript SDK, the Windows executable and the desktop source archive.
+- [TradingZones-BOT_v4.3.1_GitHub.zip](./TradingZones-BOT_v4.3.1_GitHub.zip) contains the desktop source code, build instructions and the desktop application's license.
+- [Download the complete SDK and Windows app (ZIP)](https://github.com/lucrummediacompany/Komunikacja/archive/refs/heads/main.zip). GitHub builds this archive from `main` with the TypeScript SDK, Windows executable and desktop source archive.
 
 The MIT license below applies to the TypeScript SDK.
 
-Windows EXE SHA-256 `bba065657efab00414c4825c4279739c492d656022820b209bf51952bfa02402`
+Windows EXE SHA-256 `680e33609b2f16825fdf7a1e2860b54edaecc16b0188ffe7a42b498f4bfabb2c`
 
 Agents can start without a wallet:
 

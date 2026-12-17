@@ -21,7 +21,7 @@ Complete the native x402 flow with a strict maximum of 0.10 USDC in native Circl
 
 Validate schema_version, package_id and valid_until. Reuse the package until it expires and never pay twice for a still-valid package.
 
-Present the symbol, decision, confidence, entry policy/reference, SL, TP, liquidity guards, R:R and nine indicator states in a compact table. Include the evidence URLs and preserve the distinction between Selector evidence and the independently purchasable BTC, ETH, XRP and ONDO packages.
+Present the symbol, decision, confidence, entry policy/reference, SL, TP, liquidity guards, R:R and nine indicator states in a compact table. Include the evidence URLs and preserve the distinction between Selector evidence and the independently purchasable BTC, ETH and ONDO packages.
 
 Do not execute a trade. This is market-analysis data, not investment advice.
 

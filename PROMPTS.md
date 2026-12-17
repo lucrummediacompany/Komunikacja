@@ -60,7 +60,7 @@ https://api.tradingzones.app/mcp
 
 First inspect the available tools. Then call get_tz_select_4h_setup and complete its native x402 flow, with a strict maximum of 0.10 USDC on Base Mainnet. Reject any different network, asset, recipient or higher amount. If the setup is refreshing, retry only after the server's Retry-After value and do not pay during refresh.
 
-Validate schema_version, package_id and valid_until. Reuse the package until it expires. Present the complete analysis in a compact table and preserve the distinction between Selector evidence and the three independently purchasable BTC, ETH, XRP and ONDO packages. Do not execute a trade.
+Validate schema_version, package_id and valid_until. Reuse the package until it expires. Present the complete analysis in a compact table and preserve the distinction between Selector evidence and the three independently purchasable BTC, ETH and ONDO packages. Do not execute a trade.
 
 If payment tools are unavailable, state that limitation explicitly and provide the MCP connection URL. Do not fabricate tool results.
 ```

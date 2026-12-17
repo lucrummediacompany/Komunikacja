@@ -45,7 +45,7 @@ Coinbase CDP currently ships `CdpX402Client` without default spend controls. Thi
 
 ## Windows application and purchase readiness
 
-For a ready-to-run local panel on **Windows 64-bit**, download [TradingZones-BOT-v4.2.exe](https://github.com/lucrummediacompany/Komunikacja/blob/main/TradingZones-BOT-v4.2.exe) and choose **Download raw file**. The EXE includes its runtime; Python and Node.js are not needed for this option. Paid reports require Chrome, a supported wallet and native USDC on Base. The optional OKX module is configured separately and requires explicit order confirmation. The desktop source ZIP carries its own license; the MIT SDK license below applies to this TypeScript SDK.
+The Windows v4.2 client uses a retired price and rejects current offers. Use the HTTP or MCP examples below for BTC, ETH, ONDO and TZ SELECT. Each 4H analysis costs **0.10 USDC on Base**, including a completed NO_TRADE result.
 
 Agents can start without a wallet:
 
@@ -169,4 +169,4 @@ MIT. The SDK code is open; access to Trading Zones decision packages remains met
 
 ## Active markets (December 2026)
 
-SDK 0.3.0 supports BTC, ETH, ONDO and TZ SELECT. XRP is retired and rejected locally before calling a payment-enabled fetch. Old clients receive HTTP 410 PRODUCT_RETIRED from the service without a payment challenge. Historical selector results may still contain XRP; those are evidence, not purchasable products.
+SDK 0.3.0 supports BTC, ETH, ONDO and TZ SELECT. The client rejects retired products before calling a payment-enabled fetch. The server returns HTTP 410 PRODUCT_RETIRED for retired products without requesting payment. Historical selector records can include previously supported markets.

@@ -18,7 +18,7 @@ header{height:74px;border-bottom:1px solid var(--line);gap:14px}
 .brand svg{height:34px;width:40px}
 .network{gap:9px;color:#c1d9e7;font-size:13px;font-weight:550}
 .network:before{content:"";width:13px;height:13px;background:#417bff;box-shadow:0 0 0 3px #153a74;border-radius:3px}
-.hero{position:relative;isolation:isolate;padding:34px 0 29px}
+.hero{position:relative;isolation:isolate;padding:30px 0 16px}
 .hero svg{width:37%;height:100%;position:absolute;right:0;top:0;z-index:-1}
 .tag,.label,.step{font-size:11px;font-weight:700;letter-spacing:1.45px;text-transform:uppercase}
 .tag{color:var(--accent);gap:9px}
@@ -77,12 +77,87 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 #pay{width:100%;margin:12px 0 13px}
 #checkout small{display:block;overflow-wrap:anywhere}
 code{font:13px Consolas,monospace;color:#c2d7e8}
-#output{border-color:#34766d;scroll-margin-top:15px}
-#levels{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
-#verified{display:block;font-size:14px;margin:5px 0}
-details{margin-top:14px}
-summary{cursor:pointer}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:#08111c;padding:15px;border-radius:10px;font-size:13px}
+#open{font-size:13px;min-height:36px;border-radius:8px;padding:7px 12px}
+#open svg{width:16px;vertical-align:-3px;margin-right:6px}
+#reportBar,.rflex,.keyrow,.r-top,.card-top,.ends,.meter-caption,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#reportBar{padding:12px 0 17px}
+#reportBar p{font-size:13px}
+#openNotice{color:#ffb7a3;font-size:13px;overflow-wrap:anywhere}
+body.show-report .hero,body.show-report #lookup,body.show-report #checkout,body.show-report #info{display:none}
+body.show-report #reportBar{margin:0}
+body.show-report #reportBar p{display:none}
+#saveHint{font-size:14px;color:var(--accent);margin-top:12px}
+#back,#review,#save{min-height:38px;font-size:14px;padding:7px 15px}
+#review{margin-top:13px}
+#output{--up:#56e6c1;--down:#ffa79d;--neutral:#b5cbe4;--gold:#ffcf80;--purple:#bbb4ff;--blue:#8cc8ff;scroll-margin-top:12px;font-variant-numeric:tabular-nums}
+#output :is(p,strong,span,h2,h3,b){overflow-wrap:anywhere;min-width:0}
+#output h2{font-size:23px;margin:0}
+#output h3{font-size:17px;margin:0;letter-spacing:-.02em}
+#output p{font-size:14px;line-height:1.55}
+#output .label{display:block;font-size:10px;letter-spacing:1.33px}
+#output .big{font-size:clamp(23px,3vw,30px);letter-spacing:-.035em;font-weight:700;line-height:1.2}
+#output section{padding:21px 24px}
+#output .report-hero{background:linear-gradient(114deg,#102438,#0c212e);border-color:#335468}
+#title{letter-spacing:-.04em}
+.r-top,.keyrow,.rflex{flex-wrap:wrap}
+.r-top{padding-bottom:15px;border-bottom:1px solid #284353}
+.pair{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.pair .tf{font-weight:700;font-size:13px;color:var(--blue);border:1px solid #385379;padding:2px 8px;border-radius:6px}
+.badge{font-size:12px;font-weight:650;border-radius:6px;padding:4px 8px;display:inline-flex;align-items:center;line-height:1.35;gap:4px}
+.wait{color:var(--gold);background:#352f25}
+.up{color:var(--up);background:#103631}
+.down{color:var(--down);background:#382731}
+.neutral{color:var(--neutral);background:#1b2c41}
+#age{color:var(--muted);font-size:13px}
+#age.stale{color:var(--gold)}
+#decision{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:17px 0 6px}
+#decision .wait,#decision .down,#decision .up{background:none}
+#reason{max-width:760px}
+.keyrow{justify-content:flex-start;gap:8px 26px;margin-top:12px;color:var(--muted);font-size:13px}
+.keyrow b{color:#e2eefb;font-weight:600}
+.rgrid,.level-list,.tile-grid,.plan-grid,.grid-info{display:grid;gap:14px}
+.rgrid,.grid-info{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rgrid{margin-top:19px;border-top:1px solid #284353;padding-top:16px;gap:36px}
+#output .rgrid p{font-size:12px;margin:6px 0 0}
+.meter-caption strong{font-size:17px}
+.meter-caption{font-size:14px;color:#edf3f9;font-weight:600;flex-wrap:wrap;gap:4px 10px}
+.track{height:6px;position:relative;background:#23384a;border-radius:5px;margin:11px 1px 6px}
+.track span{background:var(--shade,#5ddfc9);height:100%;display:block;border-radius:5px}
+.track i{position:absolute;top:-3px;height:12px;width:12px;background:var(--shade,#5ddfc9);border-radius:50%;border:2px solid #0e1a28;box-shadow:0 0 0 1px var(--shade,#5ddfc9);transform:translateX(-50%)}
+.track.split{background:#ff948b}
+.track.split span{background:#4fd9b9}
+.track.channel{background:linear-gradient(90deg,#34799b,#4f8cbc 49%,#aa90ed)}
+.track.channel span{background:transparent}
+.ends{font-size:11px;gap:4px;color:#98b0c9}
+.level-list,.tile-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.level-cell,.tile,.plan-box{background:#0a1522;border:1px solid #23384a;border-radius:12px;padding:14px 16px}
+.level-cell b{display:block;font-size:23px;line-height:1.35;letter-spacing:-.02em;margin-top:3px}
+#output .level-cell strong{font-size:13px;font-weight:500}
+.level-cell.sl strong{color:var(--down)}
+.level-cell.tp strong{color:var(--up)}
+#output .subtle{font-size:13px;margin-top:10px}
+.legend{gap:10px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;gap:9px}
+.card-top{align-items:flex-start;flex-wrap:wrap;gap:6px}
+.card-top b{font-size:14px;letter-spacing:.015em}
+.tile .metric{font-size:22px;letter-spacing:-.03em;line-height:1.18}
+.tile .badge{font-size:11px;padding:3px 7px}
+.tile .track{margin-top:2px}
+.tile .notes{font-size:12px;color:#c3d6e8}
+#output .tile p{font-size:13px;line-height:1.45}
+.legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--dot)}
+.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:13px}
+.plan-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}
+.plan-row:last-child{border:0}
+.plan-row span{color:var(--muted)}
+.grid-info{margin-top:13px;gap:12px 24px;color:var(--muted);font-size:13px}
+.grid-info b{display:block;color:var(--text);font-size:14px;font-weight:550;margin-top:2px}
+#proof{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+#verified{display:inline-block;font-size:13px}
+#output details{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}
+summary{cursor:pointer;color:var(--accent);font-size:14px}
+@media(max-width:850px){.tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){#reportBar{flex-wrap:wrap}#reportBar p{display:none}.rgrid,.level-list,.tile-grid,.plan-grid,.grid-info{grid-template-columns:1fr;gap:10px}.rgrid{gap:17px}#output section{padding:16px}.level-cell{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:12px}.level-cell b{font-size:18px;margin:0}.level-cell .label{width:100%}.r-top{gap:8px}#output .rflex{align-items:flex-start}#output h2{font-size:21px}#save{width:100%}.keyrow{gap:6px 16px}.tile{gap:8px}}
 footer{padding:3px 4px;font-size:12px}
 footer p{margin-bottom:6px}
 a{text-underline-offset:3px}
@@ -104,10 +179,17 @@ a{text-underline-offset:3px}
 <path d="M0 126Q54 114 111 117T232 97Q275 78 340 80" fill="none" stroke="#529fff" stroke-width="2" opacity=".68"/>
 <g fill="#4ddbbf" stroke="#4ddbbf" stroke-width="1.6"><path d="M42 101v43m28-64v53m56-32v34m28-62v47m28-61v46m56-65v62m56-49v47m28-76v55"/><path d="M37 110h10v22H37zM65 90h10v28H65zM121 109h10v14h-10zM149 80h10v29h-10zM177 66h10v22h-10zM233 50h10v39h-10zM289 65h10v22h-10zM317 35h10v33h-10z"/></g>
 <g fill="#6897ef" stroke="#6897ef" stroke-width="1.6"><path d="M98 82v45m112-67v54m56-65v44"/><path d="M93 93h10v23H93zM205 72h10v24h-10zM261 56h10v23h-10z"/></g></g></svg>
-<div class="tag">Aplikacja lokalna · 4H</div>
+<div class="tag">Aplikacja lokalna · 4H · v1.2.0</div>
 <h1>Analiza dowolnego tokena</h1>
 <p>Sprawdź ostatnią zamkniętą świecę 4H i pobierz pełny raport.</p>
 </div>
+<div id="reportBar">
+<button id="back" class="secondary" hidden>← Sprawdź inny token</button>
+<p>Masz już raport? Otwórz go lokalnie bez ponownej opłaty.</p>
+<input id="localFile" type="file" accept=".json,application/json" hidden>
+<button id="open" class="secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19V5h7l3 3h7v4M3 19l3-8h16l-3 8z"/></svg>Otwórz plik JSON</button>
+</div>
+<p id="openNotice" role="alert"></p>
 <section id="lookup">
 <form id="search">
 <div class="section-title"><span class="step">01</span><label for="symbol">Symbol tokena</label><span class="free">Bezpłatne sprawdzenie</span></div>
@@ -115,6 +197,7 @@ a{text-underline-offset:3px}
 <button id="check">Sprawdź dostępność <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div>
 </form>
 <p id="status" role="status" aria-live="polite">Wpisz sam symbol, bez pary walutowej. Portfel będzie potrzebny dopiero przy zakupie.</p>
+<button id="review" class="secondary" hidden>Wróć do raportu</button>
 <div id="preview" class="summary" hidden>
 <div><span class="label">Analiza 4H</span><strong id="ticker"></strong></div>
 <div><span class="label">Ważna do</span><strong id="expiry"></strong></div>
@@ -128,13 +211,33 @@ a{text-underline-offset:3px}
 <button id="pay" disabled>Zapłać i pobierz analizę</button>
 <small>Odbiorca Trading Zones · <code>0x449352D4B7A7928dBE64eec73B2427B7b3C98e81</code></small>
 </section>
-<section id="output" hidden>
-<div class="details-head"><h2 id="title">Twoja analiza</h2><button id="save">Pobierz pełny JSON</button></div>
+<div id="output" hidden>
+<section class="report-hero">
+<div class="r-top"><div class="pair"><h2 id="title"></h2><span class="tf">4H</span><span id="age"></span></div>
+<button id="save">Pobierz pełny JSON ↓</button></div>
+<p id="saveHint" role="status" hidden>Płatność rozliczona w sieci Base. Zapisz JSON przed zamknięciem okna, aby wrócić do tej analizy bez opłaty.</p>
+<div id="decision"></div>
 <p id="reason"></p>
-<div class="summary" id="levels"></div>
-<small id="receipt"></small><a id="verified" target="_blank" rel="noopener noreferrer" hidden>Sprawdź potwierdzenie wydania</a>
-<details><summary>Wszystkie dane i wskaźniki</summary><pre id="raw"></pre></details>
+<div id="facts" class="keyrow"></div>
+<div id="gauges" class="rgrid"></div>
 </section>
+<section>
+<div class="rflex"><h3 id="levelHeading">Poziomy płynności</h3><span class="label">USDT</span></div>
+<div id="levels" class="level-list"></div>
+<p class="subtle" id="levelHint"></p>
+</section>
+<section id="plan" hidden></section>
+<section>
+<div class="rflex"><h3>Wskaźniki rynkowe</h3><div id="legend" class="legend"></div></div>
+<p class="subtle">Każda karta pokazuje jeden odczyt. Liczba wskazań wzrostowych i spadkowych sama nie przesądza o decyzji.</p>
+<div id="tiles" class="tile-grid"></div>
+</section>
+<section>
+<h3>Informacje o raporcie</h3><div id="dates" class="grid-info"></div>
+<details><summary>Dane wydania i licencja</summary><div id="identifiers" class="grid-info"></div></details>
+<div id="proof" class="rflex"><small id="receipt"></small><a id="verified" target="_blank" rel="noopener noreferrer" hidden>Sprawdź potwierdzenie wydania ↗</a></div>
+</section>
+</div>
 <div class="info" id="info">
 <section>
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6a2.5 2.5 0 0 0 0 5h6M5 5l12-3v3"/></svg>Cena jednej analizy</h2>

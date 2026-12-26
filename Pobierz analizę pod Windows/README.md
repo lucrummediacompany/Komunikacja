@@ -2,7 +2,7 @@
 
 Aplikacja dla Windows 10 i 11 x64. Wymaga internetu i przeglądarki z rozszerzeniem portfela, które obsługuje Base Mainnet oraz podpisy EIP-712. Nie wymaga konta na giełdzie, konta Trading Zones ani klucza API.
 
-[Pobierz program dla Windows x64](https://github.com/lucrummediacompany/Komunikacja/raw/refs/heads/main/windows/Pobierz-analize-dowolnego-tokena.exe) · [Otwórz panel bez instalacji](https://api.tradingzones.app/token)
+[Pobierz program dla Windows x64](https://github.com/lucrummediacompany/Komunikacja/raw/refs/heads/main/Pobierz%20analiz%C4%99%20pod%20Windows/Pobierz-analize-dowolnego-tokena.exe) · [Otwórz panel bez instalacji](https://api.tradingzones.app/token)
 
 1. Uruchom program i wpisz sam symbol tokena, np. `BTC`, `XRP` lub `SOL`. Nie dopisuj nazwy waluty.
 2. Kliknij **Sprawdź w przeglądarce**. Panel pod adresem `https://api.tradingzones.app/token` sprawdzi dostępność za darmo. Jeżeli pole było puste, wpisz symbol w panelu i kliknij **Sprawdź dostępność**. Przy pierwszym braku wyniku sprawdź pisownię. Po kolejnym nieudanym sprawdzeniu tego samego symbolu panel poinformuje, że analiza jest niedostępna. Bez dostępnej analizy nie ma płatności.
@@ -22,7 +22,7 @@ Wydanie 1.0.1 dla Windows x64 nie ma podpisu Authenticode. Suma SHA-256 pliku EX
 Get-FileHash -Algorithm SHA256 .\Pobierz-analize-dowolnego-tokena.exe
 ```
 
-Budowanie z pliku [token.c](./token.c) za pomocą Zig 0.13.0 w katalogu windows
+Budowanie z pliku [token.c](./token.c) za pomocą Zig 0.13.0 w katalogu **Pobierz analizę pod Windows**
 
 ```sh
 zig cc -target x86_64-windows-gnu -Os -s -Wl,--subsystem,windows -Wall -Wextra token.c -o Pobierz-analize-dowolnego-tokena.exe -lshell32 -lgdi32 -luser32

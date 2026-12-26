@@ -36,6 +36,11 @@ static void launch(HWND window) {
                 return;
             }
         }
+        int len=lstrlenW(symbol);
+        if (len>4 && (!lstrcmpW(symbol+len-4,L"USDT") || !lstrcmpW(symbol+len-4,L"USDC"))) {
+            MessageBoxW(window,L"Wpisz sam symbol tokena, np. BTC, XRP lub SOL.",title,MB_ICONINFORMATION);
+            return;
+        }
         lstrcatW(url,symbol);
     }
     if ((INT_PTR)ShellExecuteW(window,L"open",url,NULL,NULL,SW_SHOWNORMAL)<=32)
@@ -49,7 +54,7 @@ static LRESULT CALLBACK proc(HWND window,UINT msg,WPARAM wp,LPARAM lp) {
         normal=CreateFontW(-17,0,0,0,FW_NORMAL,0,0,0,DEFAULT_CHARSET,0,0,CLEARTYPE_QUALITY,0,L"Segoe UI");
         control(window,L"STATIC",L"TRADING ZONES     /     4H     /     BASE MAINNET",0,28,21,480,26,10,normal);
         control(window,L"STATIC",title,0,28,58,514,42,11,heading);
-        control(window,L"STATIC",L"Symbol tokena, np. SOL. Zostaw puste, aby wybrać z listy.",0,28,112,516,28,12,normal);
+        control(window,L"STATIC",L"Wpisz sam symbol tokena, np. BTC, XRP lub SOL.",0,28,112,516,28,12,normal);
         input=control(window,L"EDIT",L"",WS_TABSTOP|WS_BORDER|ES_UPPERCASE|ES_AUTOHSCROLL,28,151,154,38,13,heading);
         SendMessage(input,EM_SETLIMITTEXT,32,0);
         go=control(window,L"BUTTON",L"Sprawdź w przeglądarce  →",WS_TABSTOP|BS_DEFPUSHBUTTON,198,150,328,40,IDOK,normal);

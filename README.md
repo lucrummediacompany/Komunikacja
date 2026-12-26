@@ -6,11 +6,11 @@ Buy exactly one current standard package for **0.10 USDC on Base** through HTTP 
 
 ## Pobierz analizę dowolnego tokena · Windows x64
 
-[Download the Windows program](https://github.com/lucrummediacompany/Komunikacja/raw/refs/heads/main/windows/Pobierz-analize-dowolnego-tokena.exe) · [Instrukcja, kod i SHA-256](./windows/README.md) · [Open the wallet panel](https://api.tradingzones.app/token)
+[Download the Windows program](https://github.com/lucrummediacompany/Komunikacja/raw/refs/heads/main/Pobierz-analize-dowolnego-tokena.exe) · [Instrukcja, kod i SHA-256](./Pobierz%20analiz%C4%99%20pod%20Windows/README.md) · [Open the wallet panel](https://api.tradingzones.app/token)
 
-Choose a supported spot token with a USDT pair. Check availability for free before paying. One on-demand 4H analysis costs **1.00 USDC on Base**. Confirm one payment in your browser wallet and save the complete JSON. NO_TRADE is a paid result. The application opens the HTTPS panel in your browser and does not place orders or require an exchange account.
+Enter just the token symbol, such as SOL or XRP, and check availability for free before paying. One on-demand 4H analysis costs **1.00 USDC on Base**. Confirm one payment in your browser wallet and save the complete JSON. NO_TRADE is a paid result. The application opens the HTTPS panel in your browser and does not place orders or require an exchange account.
 
-Agents can use [the HTTP x402 directory](https://api.tradingzones.app/v1/tokens) and [the SOL readiness example](https://api.tradingzones.app/v1/tokens/SOL/readiness). The four standard products, the original bot and the TypeScript SDK spending limits are unchanged.
+Agents can use [the HTTP x402 instructions](https://api.tradingzones.app/v1/tokens) and [the SOL readiness example](https://api.tradingzones.app/v1/tokens/SOL/readiness). The four standard products, the original bot and the TypeScript SDK spending limits are unchanged.
 
 ## Ready-made prompts for AI agents
 

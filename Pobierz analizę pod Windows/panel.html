@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Zones · Pobierz analizę dowolnego tokena</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d2130'/%3E%3Cpath d='M6 9h20L9 23h17' fill='none' stroke='%2356e8cd' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--muted:#a6bace;--accent:#59e7c9;--line:#263c50;--paper:#0e1a28;--text:#f2f7fc}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 86% 0%,#102d38,transparent 58%),#08111c;color:var(--text);font:15px/1.53 "Segoe UI",system-ui,sans-serif}
+main{width:min(904px,91%);margin:0 auto 30px}
+header,.row,.brand,.network,.tag,.step,.section-title,.details-head{display:flex;align-items:center}
+header,.details-head{justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--line);gap:14px}
+.brand{font-size:15px;letter-spacing:1.75px;font-weight:750;gap:12px}
+.brand svg{height:34px;width:40px}
+.network{gap:9px;color:#c1d9e7;font-size:13px;font-weight:550}
+.network:before{content:"";width:13px;height:13px;background:#417bff;box-shadow:0 0 0 3px #153a74;border-radius:3px}
+.hero{position:relative;isolation:isolate;padding:34px 0 29px}
+.hero svg{width:37%;height:100%;position:absolute;right:0;top:0;z-index:-1}
+.tag,.label,.step{font-size:11px;font-weight:700;letter-spacing:1.45px;text-transform:uppercase}
+.tag{color:var(--accent);gap:9px}
+.tag:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #16343c}
+h1,h2,p{margin:0}
+h1{font-size:clamp(29px,4.35vw,42px);line-height:1.2;letter-spacing:-.043em;margin:8px 0}
+h2{font-size:20px;letter-spacing:-.025em}
+p,.label,small,footer,summary{color:var(--muted)}
+section{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:24px 26px;margin-bottom:16px;box-shadow:0 12px 35px #02070c25}
+#lookup{background:linear-gradient(112deg,#112234,#0d1e2b);border-color:#315063}
+.section-title,.step{gap:10px}
+.section-title,.details-head{margin-bottom:16px}
+.step{font:600 13px Consolas,monospace;letter-spacing:0;border:1px solid #33585d;border-radius:8px;color:var(--accent);background:#14313a;padding:5px 6px}
+label{font-weight:650;font-size:17px}
+.free{margin-left:auto;color:var(--accent);font-size:13px}
+.row{gap:12px;flex-wrap:wrap}
+input,select,button{font:inherit;border:1px solid transparent;min-height:50px;border-radius:10px;max-width:100%}
+input,select{flex:1;min-width:0;background:#08121e;color:var(--text);border-color:#354d64;padding:0 15px}
+.picker{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;flex:1;min-height:50px;background:#08121e;border:1px solid #354d64;border-radius:10px;padding:0 15px}
+.picker:focus-within{outline:2px solid #95d5ff;outline-offset:3px}
+.picker select{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.picker:after{content:"";width:7px;height:7px;transform:rotate(45deg);border-right:2px solid var(--muted);border-bottom:2px solid var(--muted)}
+#chosen{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.compact .hero{padding:16px 0}
+body.compact .hero p,body.compact .hero .tag{display:none}
+body.compact .hero svg{width:24%}
+body.compact h1{font-size:26px;margin:4px 0}
+input{font-size:20px;font-weight:650;text-transform:uppercase;letter-spacing:1px}
+input::placeholder{font:400 16px "Segoe UI",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#849caf}
+input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px #45eace18}
+button{cursor:pointer;background:linear-gradient(112deg,#4cdbef,#59e7c0);color:#041e22;padding:0 23px;font-weight:700;transition:filter .15s}
+button:hover:enabled{filter:brightness(1.09)}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #95d5ff;outline-offset:3px}
+#check{display:flex;align-items:center;justify-content:center;gap:14px;min-width:232px}
+#check svg{width:18px}
+#status,#wallet{font-size:14px;margin-top:12px;min-height:21px}
+#status.err{color:#ffb7a3}
+#status.good,.accent,#wallet,a{color:var(--accent)}
+#status.err,#status.good{font-weight:550}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:18px;border-top:1px solid var(--line);padding-top:17px}
+.summary strong,.label{display:block;overflow-wrap:anywhere}
+.summary strong{font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.info section{min-width:0;padding:21px 24px}
+.info h2{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.info svg,.section-title svg{color:var(--accent);width:21px;height:21px}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:9px 0;font-size:14px}
+.price strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.info p,small,footer{font-size:13px;line-height:1.54}
+.info p{margin-top:14px}
+.info ul{list-style:none;padding:0;margin:0;font-size:14px;display:grid;gap:9px}
+.info li{display:flex;gap:10px}
+.info li:before{content:"✓";color:var(--accent);font-weight:bold}
+.secondary{background:#163340;color:var(--accent);border-color:#326375}
+#pay{width:100%;margin:12px 0 13px}
+#checkout small{display:block;overflow-wrap:anywhere}
+code{font:13px Consolas,monospace;color:#c2d7e8}
+#output{border-color:#34766d;scroll-margin-top:15px}
+#levels{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+#verified{display:block;font-size:14px;margin:5px 0}
+details{margin-top:14px}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:#08111c;padding:15px;border-radius:10px;font-size:13px}
+footer{padding:3px 4px;font-size:12px}
+footer p{margin-bottom:6px}
+a{text-underline-offset:3px}
+@media(max-width:780px){.hero svg{opacity:.28}.hero{padding:26px 0}.price{font-size:13px}.info section{padding:17px}.summary strong{font-size:17px}}
+@media(max-width:650px){header{height:62px}.brand{font-size:12px;letter-spacing:1px;gap:5px}.brand svg{width:32px}.network{font-size:12px}.hero svg{display:none}.row,.details-head{flex-direction:column;align-items:stretch;gap:12px}.info{grid-template-columns:1fr;gap:0}section{padding:18px}.summary,#levels{grid-template-columns:1fr 1fr}.label{font-size:10px}.section-title{flex-wrap:wrap;gap:8px}.free{font-size:12px}#check{min-width:0}.price{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 44 36" aria-hidden="true"><path fill="#59e7c9" d="M2 5h24l-5 5h-6v20H9V10H2z"/><path fill="#50ccf2" d="M29 5h13v5L25 25h17v5H18v-5l17-15H24z"/></svg>TRADING ZONES</div>
+<div class="network">Base Mainnet</div>
+</header>
+<div class="hero">
+<svg viewBox="0 0 340 164" aria-hidden="true">
+<defs><linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="f"><rect width="340" height="164" fill="url(#fade)"/></mask>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#76cada" opacity=".23" fill="none"/></pattern></defs>
+<g mask="url(#f)"><rect width="340" height="164" fill="url(#grid)"/>
+<path d="M0 126Q54 114 111 117T232 97Q275 78 340 80" fill="none" stroke="#529fff" stroke-width="2" opacity=".68"/>
+<g fill="#4ddbbf" stroke="#4ddbbf" stroke-width="1.6"><path d="M42 101v43m28-64v53m56-32v34m28-62v47m28-61v46m56-65v62m56-49v47m28-76v55"/><path d="M37 110h10v22H37zM65 90h10v28H65zM121 109h10v14h-10zM149 80h10v29h-10zM177 66h10v22h-10zM233 50h10v39h-10zM289 65h10v22h-10zM317 35h10v33h-10z"/></g>
+<g fill="#6897ef" stroke="#6897ef" stroke-width="1.6"><path d="M98 82v45m112-67v54m56-65v44"/><path d="M93 93h10v23H93zM205 72h10v24h-10zM261 56h10v23h-10z"/></g></g></svg>
+<div class="tag">Aplikacja lokalna · 4H</div>
+<h1>Analiza dowolnego tokena</h1>
+<p>Sprawdź ostatnią zamkniętą świecę 4H i pobierz pełny raport.</p>
+</div>
+<section id="lookup">
+<form id="search">
+<div class="section-title"><span class="step">01</span><label for="symbol">Symbol tokena</label><span class="free">Bezpłatne sprawdzenie</span></div>
+<div class="row"><input id="symbol" required maxlength="32" placeholder="np. SOL" autofocus autocomplete="off" spellcheck="false" aria-describedby="status">
+<button id="check">Sprawdź dostępność <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div>
+</form>
+<p id="status" role="status" aria-live="polite">Wpisz sam symbol, bez pary walutowej. Portfel będzie potrzebny dopiero przy zakupie.</p>
+<div id="preview" class="summary" hidden>
+<div><span class="label">Analiza 4H</span><strong id="ticker"></strong></div>
+<div><span class="label">Ważna do</span><strong id="expiry"></strong></div>
+<div><span class="label">Do zapłaty</span><strong class="accent" id="price"></strong></div>
+</div>
+</section>
+<section id="checkout" hidden>
+<div class="section-title"><span class="step">02</span><label for="provider">Portfel i płatność w sieci Base</label></div>
+<div class="row"><div class="picker"><span aria-hidden="true" id="chosen"></span><select id="provider"><option>Wykrywanie portfeli…</option></select></div><button class="secondary" id="connect">Połącz portfel</button></div>
+<p id="wallet" role="status">Wybierz rozszerzenie portfela. Nigdy nie podawaj frazy odzyskiwania ani klucza prywatnego.</p>
+<button id="pay" disabled>Zapłać i pobierz analizę</button>
+<small>Odbiorca Trading Zones · <code>0x449352D4B7A7928dBE64eec73B2427B7b3C98e81</code></small>
+</section>
+<section id="output" hidden>
+<div class="details-head"><h2 id="title">Twoja analiza</h2><button id="save">Pobierz pełny JSON</button></div>
+<p id="reason"></p>
+<div class="summary" id="levels"></div>
+<small id="receipt"></small><a id="verified" target="_blank" rel="noopener noreferrer" hidden>Sprawdź potwierdzenie wydania</a>
+<details><summary>Wszystkie dane i wskaźniki</summary><pre id="raw"></pre></details>
+</section>
+<div class="info" id="info">
+<section>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6a2.5 2.5 0 0 0 0 5h6M5 5l12-3v3"/></svg>Cena jednej analizy</h2>
+<div class="price">Na żądanie<strong class="accent">1,00 USDC</strong></div>
+<div class="price">BTC, ETH i ONDO<strong>0,10 USDC</strong></div>
+<p>Płacisz raz, również za wynik NO_TRADE.</p>
+</section>
+<section>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3v18h18M8 16v-6m5 6V4m5 12V8"/></svg>Co zawiera raport 4H</h2>
+<ul><li>Decyzję i siłę setupu</li><li>Wskaźniki oraz poziomy płynności</li><li>Plan wejścia i wyjścia, jeśli spełniono warunki</li></ul>
+</section>
+</div>
+<footer><p>Kwoty w raporcie są podane w USDT. Program nie składa zleceń. Handel wiąże się z ryzykiem utraty kapitału.</p>
+Kupując, akceptujesz <a href="https://api.tradingzones.app/license" target="_blank" rel="noopener noreferrer">licencję na użytek własny</a>. &nbsp; © LUCRUM MEDIA COMPANY sp. z o.o.</footer>
+</main>
+<script src="token.js"></script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 # Pobierz analizę dowolnego tokena
 
-Aplikacja dla Windows 10 i 11 x64. Wymaga internetu i przeglądarki z rozszerzeniem portfela, które obsługuje Base Mainnet oraz podpisy EIP-712. Nie wymaga konta OKX, konta Trading Zones ani klucza API.
+Aplikacja dla Windows 10 i 11 x64. Wymaga internetu i przeglądarki z rozszerzeniem portfela, które obsługuje Base Mainnet oraz podpisy EIP-712. Nie wymaga konta na giełdzie, konta Trading Zones ani klucza API.
 
 [Pobierz program dla Windows x64](https://github.com/lucrummediacompany/Komunikacja/raw/refs/heads/main/windows/Pobierz-analize-dowolnego-tokena.exe) · [Otwórz panel bez instalacji](https://api.tradingzones.app/token)
 
 1. Uruchom program i wpisz symbol, np. `SOL`. Możesz zostawić pole puste i wybrać symbol w panelu.
-2. Kliknij **Sprawdź w przeglądarce**. Sprawdź adres `https://api.tradingzones.app/token` i kliknij **Sprawdź dostępność**. Sprawdzenie jest bezpłatne. Lista obejmuje kandydatów z aktywnych rynków spot. Do zakupu potrzebna jest kompletna analiza 4H.
+2. Kliknij **Sprawdź w przeglądarce**. Sprawdź adres `https://api.tradingzones.app/token` i kliknij **Sprawdź dostępność**. Sprawdzenie jest bezpłatne. Lista obejmuje obsługiwane tokeny z aktywną parą spot do USDT. Do zakupu potrzebna jest aktualna, kompletna analiza 4H. Jeżeli nie ma danych, program nie prosi o zapłatę.
 3. Połącz portfel w sieci Base. Sprawdź token, kwotę i adres odbiorcy. Jedna analiza na żądanie kosztuje **1,00 USDC**. BTC, ETH i ONDO korzystają z dotychczasowych pakietów po **0,10 USDC**. TZ SELECT pozostaje w standardowej ofercie.
 4. Kliknij **Zapłać** i potwierdź jednorazową płatność w portfelu. NO_TRADE to także płatny wynik. Nie podpisuj zgody na stałe wydawanie środków.
 5. Wybierz **Pobierz pełny JSON**. Zapisz plik przed zamknięciem karty. Ten sam wynik możesz zapisać ponownie w otwartym panelu. Nowy zakup oznacza nową opłatę. W razie przerwania połączenia po podpisie sprawdź stan transakcji przed ponowną próbą.

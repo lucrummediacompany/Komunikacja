@@ -2,7 +2,15 @@
 
 Open TypeScript SDK and ready-to-run buyer bots for paid Trading Zones 4H decision packages.
 
-Buy exactly one current package for **0.10 USDC on Base** through HTTP x402 or native x402 over MCP. No Trading Zones account or buyer API key is required.
+Buy exactly one current standard package for **0.10 USDC on Base** through HTTP x402 or native x402 over MCP. No Trading Zones account or buyer API key is required.
+
+## Pobierz analizę dowolnego tokena · Windows x64
+
+[Download the Windows program](https://github.com/lucrummediacompany/Komunikacja/raw/refs/heads/main/windows/Pobierz-analize-dowolnego-tokena.exe) · [Instrukcja, kod i SHA-256](./windows/README.md) · [Open the wallet panel](https://api.tradingzones.app/token)
+
+Choose a spot ticker and check availability for free. One on-demand 4H analysis costs **1.00 USDC on Base**. Confirm one payment in your browser wallet and save the complete JSON. NO_TRADE is a paid result. The application opens the HTTPS panel in your browser and does not place orders or require an exchange account.
+
+Agents can use [the HTTP x402 directory](https://api.tradingzones.app/v1/tokens) and [the SOL readiness example](https://api.tradingzones.app/v1/tokens/SOL/readiness). The four standard products, the original bot and the TypeScript SDK spending limits are unchanged.
 
 ## Ready-made prompts for AI agents
 
@@ -29,7 +37,7 @@ Each paid response contains the direction, entry reference, stop loss, take prof
 
 ## Price change in 0.3.0
 
-One analysis costs 0.10 USDC. The default 24-hour budget remains 0.30 USDC. Before restarting an automated buyer, approve the new price by setting `TZ_MAX_PAYMENT_ATOMIC=100000` in its local environment. Existing configurations without approval stop before payment. The TypeScript client also accepts `maxPaymentAtomic` as an explicit limit.
+One standard analysis costs 0.10 USDC. The default 24-hour budget remains 0.30 USDC. Before restarting an automated buyer, approve the new price by setting `TZ_MAX_PAYMENT_ATOMIC=100000` in its local environment. Existing configurations without approval stop before payment. The TypeScript client also accepts `maxPaymentAtomic` as an explicit limit.
 
 ## Safety defaults
 
